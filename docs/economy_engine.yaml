@@ -1,0 +1,50 @@
+economy_engine:
+  name: merit_time_economy
+  version: 1.1
+
+  base_unit:
+    name: time_credit
+    description: "1 crédit représente 1 heure de travail de base"
+
+  # Modèle de production économique simplifié
+  production_model:
+    description: >
+      Calcul de la production totale en fonction du temps travaillé,
+      de l'efficacité et de la confiance de l'employé.
+      Inspiré d'une fonction de production de type Cobb-Douglas.
+
+    variables:
+      heures_base:
+        type: float
+        description: "Nombre d'heures de travail réel effectuées."
+      efficacité:
+        type: float
+        description: "Score d'efficacité, reflète les compétences techniques."
+        range: [0.5, 1.5]
+      confiance:
+        type: float
+        description: "Score de confiance, reflète la capacité à appliquer les compétences."
+        range: [0.5, 1.5]
+
+    formule:
+      bonus: "efficacité * confiance"
+      production_totale: "heures_base * bonus"
+
+    exemple:
+      heures_base: 40
+      efficacité: 1.2
+      confiance: 1.1
+      calcul:
+        bonus: 1.32
+        production_totale: 52.8
+
+    notes:
+      - "Si l'un des facteurs (efficacité ou confiance) est faible, le bonus diminue."
+      - "Les valeurs supérieures à 1 augmentent la production, celles inférieures à 1 la diminuent."
+      - "Cette formule est une version simplifiée d'une fonction de production de type Cobb-Douglas avec deux facteurs."
+
+  goals:
+    - conserver le principe temps = temps
+    - valoriser l'efficacité
+    - valoriser la confiance
+    - garder un système simple et stable

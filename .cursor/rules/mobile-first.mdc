@@ -1,0 +1,19 @@
+---
+description: Règles mobile-first et compatibilité Chrome DevTools
+globs: client/**/*.{vue,css,scss,js,ts}
+---
+
+# Mobile-first et écrans Chrome DevTools
+
+- **Approche** : toujours concevoir et coder d’abord pour le mobile (base sans media query), puis enrichir avec `@media (min-width: …)` pour tablette et desktop.
+- **Breakpoints à respecter** (alignés sur l’inspecteur Chrome > Device Toolbar) :
+  - Base : 320px (iPhone SE, petits mobiles)
+  - 375px : iPhone 12/13/14
+  - 390px, 412px (Pixel 5), 428px (iPhone 14 Plus)
+  - 768px : tablette
+  - 1024px+ : desktop
+- **Contraintes** :
+  - Pas de largeur fixe supérieure à 100vw sur les petits écrans ; utiliser `max-width: 100%` et `min-width: 0` sur les conteneurs flex/grid.
+  - Zones de sécurité : utiliser `env(safe-area-inset-*)` pour les paddings (encoches, barre de statut).
+  - Cibles tactiles : minimum 44px de zone cliquable (variable `--touch-min` dans `style.css`).
+  - Tester régulièrement avec Chrome DevTools > Toggle device toolbar (Ctrl+Shift+M) sur au moins : iPhone SE (320), iPhone 12/14 (390), Pixel 5 (393), iPad (768).

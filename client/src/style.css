@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Mobile-first · Breakpoints alignés Chrome DevTools (Device Toolbar)
+   Petits mobiles: 320 (iPhone SE), 375 (iPhone 12/13/14), 390, 412 (Pixel 5), 428 (iPhone 14 Plus)
+   Tablette: 768, 820, 912
+   Desktop: 1024+
+   ========================================================================== */
+
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --accent: #38bdf8;
+  --muted: #94a3b8;
+
+  /* Zones de sécurité (encoches, barre de statut) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Touch targets minimum 44px (reco Apple / Material) */
+  --touch-min: 44px;
+  --spacing-mobile: 1rem;
+  --spacing-mobile-lg: 1.25rem;
+  --container-padding: max(var(--spacing-mobile), var(--safe-left));
+  --container-padding-end: max(var(--spacing-mobile), var(--safe-right));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* Base = mobile (320px et au-dessus). Pas de media query = mobile-first. */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-mobile-lg) var(--container-padding) var(--spacing-mobile-lg) var(--container-padding);
+  padding-right: var(--container-padding-end);
+  width: 100%;
+  max-width: 100vw;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.25;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: var(--spacing-mobile-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  width: 100%;
+}
+
+.card h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.card p {
+  margin-bottom: 0.5rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Planificateurs date / heure / nombre : contraste clair (blanc ou proche) */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="number"] {
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+input[type="date"]::placeholder,
+input[type="time"]::placeholder,
+input[type="datetime-local"]::placeholder,
+input[type="number"]::placeholder {
+  color: #94a3b8;
+}
+
+/* WebKit (Chrome, Edge, Safari) : texte affiché dans les champs date / datetime-local / time */
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+  color: var(--text);
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-text,
+input[type="datetime-local"]::-webkit-datetime-edit-ampm-field,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="time"]::-webkit-datetime-edit-text {
+  color: #e2e8f0;
+}
+
+input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+input[type="datetime-local"]::-webkit-datetime-edit-year-field,
+input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+input[type="datetime-local"]::-webkit-datetime-edit-minute-field,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field {
+  color: var(--text);
+}
+
+/* Icône calendrier / horloge : passer en clair pour fond sombre */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+/* Firefox : spin buttons du number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.9;
+}
+
+/* À partir de 375px (iPhone standard) — ajustements optionnels */
+@media (min-width: 375px) {
+  .app {
+    padding-left: max(1.25rem, var(--safe-left));
+    padding-right: max(1.25rem, var(--safe-right));
+  }
+}
+
+/* À partir de 428px (grand mobile) — la largeur max est gérée par chaque vue (landing, formulaire) */
+@media (min-width: 428px) {
+  .main {
+    max-width: 100%;
+  }
+}
+
+/* Tablette 768px+ */
+@media (min-width: 768px) {
+  .app {
+    padding: 2rem;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+  }
+
+  .card {
+    padding: 1.75rem;
+  }
+
+  .footer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Desktop 1024px+ */
+@media (min-width: 1024px) {
+  .app {
+    padding: 2.5rem;
+  }
+}
